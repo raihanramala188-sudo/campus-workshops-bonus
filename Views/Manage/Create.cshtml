@@ -1,0 +1,56 @@
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model CreateWorkshopsViewModel
+@{
+    ViewData["Title"] = "Create workshops";
+}
+
+<form asp-controller="Manage" asp-action="Create" method="post" class="create-workshops">
+    <div asp-validation-summary="ModelOnly"></div>
+    @for(var i =0; i<Model.Workshops.Count; i++)
+        {
+            <fieldset>
+                <legend>Workshop @(i+1)</legend>
+                <label asp-for="Workshops[i].Title"></label>
+                <input asp-for="Workshops[i].Title" maxlength="80" required />
+
+                <label asp-for="Workshops[i].Category"></label>
+                <input asp-for="Workshops[i].Category" list="category-options" maxlength="60" required />
+                <span asp-validation-for="Workshops[i].Category"></span>
+
+                <label asp-for="Workshops[i].Date"></label>
+                <input asp-for="Workshops[i].Date" type="date" asp-format="{0:yyyy-MM-dd}" required />
+                <span asp-validation-for="Workshops[i].Date"></span>
+
+                <label asp-for="Workshops[i].Room"></label>
+                <input asp-for="Workshops[i].Room" maxlength="60" required />
+                <span asp-validation-for="Workshops[i].Room"></span>
+
+                <label asp-for="Workshops[i].Description"></label>
+                <textarea asp-for="Workshops[i].Description" rows="3" maxlength="240" required></textarea>
+                <span asp-validation-for="Workshops[i].Description"></span>
+
+                <label asp-for="Workshops[i].Level"></label>
+                <input asp-for="Workshops[i].Level" list="level-options" maxlength="60" required />
+                <span asp-validation-for="Workshops[i].Level"></span>
+
+                <label asp-for="Workshops[i].DurationMinutes"></label>
+                <input asp-for="Workshops[i].DurationMinutes" type="number" min="1" required />
+                <span asp-validation-for="Workshops[i].DurationMinutes"></span>
+
+                <label asp-for="Workshops[i].SeatsLeft"></label>
+                <input asp-for="Workshops[i].SeatsLeft" type="number" min="0" required />
+                <span asp-validation-for="Workshops[i].SeatsLeft"></span>
+            </fieldset>
+        }
+
+    <datalist id="category-options"><option>Design</option><option>Data</option><option>Web</option></datalist>
+    <datalist id="level-options"><option>Beginner</option><option>Intermediate</option></datalist>
+    <div class="create-actions">
+        <button type="submit" name="command" value="save">Save @(Model.Workshops.Count == 1 ? "workshop" : "workshops")</button>
+        @* Adding a row also works while the current workshop is only partly filled in. *@
+        <button type="submit" name="command" value="add" formnovalidate>Add another workshop</button>
+    </div>
+
+</form>

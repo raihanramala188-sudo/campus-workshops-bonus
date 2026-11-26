@@ -1,0 +1,17 @@
+@model LoginInput
+@{ ViewData["Title"] = "Editor sign in"; }
+<h2>Editor sign in</h2>
+<form asp-action="Login" method="post" class="create-workshops">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <fieldset>
+        <legend>Editor account</legend>
+        <label asp-for="UserName"></label>
+        <input asp-for="UserName" autocomplete="username" required />
+        <span asp-validation-for="UserName"></span>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" required />
+        <span asp-validation-for="Password"></span>
+    </fieldset>
+    <button type="submit">Sign in</button>
+</form>

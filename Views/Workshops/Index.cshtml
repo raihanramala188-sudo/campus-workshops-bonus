@@ -1,0 +1,56 @@
+﻿@using System.Globalization
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+@model CatalogViewModel
+
+<h2>Upcoming workshops</h2>
+@if (TempData["CreatedCount"] is int count)
+{
+    <p role="status">@(count == 1 ? "1 workshop created." : $"{count} workshops created.")</p>
+}
+<p>Browse the campus workshops or choose a category.</p>
+
+<form asp-controller="Workshops" asp-action="Index" method="get" id="filters" class="controls" aria-label="Filter workshops">
+    <label for="category">Category</label>
+    <select id="category" name="category">
+        <option value="">All categories</option>
+        @if(!string.IsNullOrEmpty(Model.SelectedCategory)&& !Model.Categories.Contains(Model.SelectedCategory))
+        {
+                <option value="@Model.SelectedCategory" selected>@Model.SelectedCategory</option>
+        }
+        @foreach(var category in Model.Categories)
+        {
+            <option value="@category" selected="@(category == Model.SelectedCategory)">@category</option>
+        }
+    </select>
+    <button type="submit">Apply  filter</button>
+</form>
+
+@if(Model.Workshops.Count == 0)
+{
+    <p id="status">No workshops match your filter</p>    
+}
+else
+{
+    <p id="status">@Model.Workshops.Count of @Model.TotalCount workshops shown</p>
+}
+
+<div id="catalog" class="catalog">
+    @foreach(var workshop in Model.Workshops)
+    {
+        var date = workshop.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        <article class="workshop">
+            <p class="topic">@workshop.Category</p>
+            <h3><a asp-action="Details" asp-route-id="@workshop.Id">@workshop.Title</a></h3>
+            <p><time datetime="@date">@date</time> · @workshop.Room</p>
+            <p>@workshop.Description</p>
+            <p>@workshop.Level · @workshop.DurationMinutes min · @workshop.SeatsLeft seats left</p>
+        </article>
+    }
+</div>

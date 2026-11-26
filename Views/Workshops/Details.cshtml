@@ -1,0 +1,34 @@
+﻿@using System.Globalization
+@model Workshop
+@{
+ViewData["Title"] = Model.Title;
+var formattedDate = Model.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+
+<dl>
+<dt>Category</dt>
+<dd>@Model.Category</dd>
+
+<dt>Date</dt>
+<dd><time datetime="@formattedDate">@formattedDate</time></dd>
+
+<dt>Room</dt>
+<dd>@Model.Room</dd>
+
+<dt>Level</dt>
+<dd>@Model.Level</dd>
+
+<dt>DurationMinutes</dt>
+<dd>@Model.DurationMinutes</dd>
+
+<dt>SeatsLeft</dt>
+<dd>@Model.SeatsLeft</dd>
+</dl>
+
+<p>
+<a asp-controller="Manage" asp-action="Edit" asp-route-id="@Model.Id">Edit workshop</a> |
+<a asp-action="Index">Back to catalogue</a>
+</p>

@@ -1,0 +1,54 @@
+﻿@model WorkshopInput
+@{
+ViewData["Title"] = "Edit workshop";
+var id = ViewContext.RouteData.Values["id"];
+}
+
+<h2>Edit workshop</h2>
+
+<form asp-action="Edit" asp-route-id="@id" method="post">
+<div asp-validation-summary="ModelOnly"></div>
+<fieldset>
+    <legend>Workshop details</legend>
+
+    <label asp-for="Title"></label>
+    <input asp-for="Title" maxlength="80" required />
+    <span asp-validation-for="Title"></span>
+
+    <label asp-for="Category"></label>
+    <input asp-for="Category" list="category-options" maxlength="60" required />
+    <span asp-validation-for="Category"></span>
+
+    <label asp-for="Date"></label>
+    <input asp-for="Date" type="date" asp-format="{0:yyyy-MM-dd}" required />
+    <span asp-validation-for="Date"></span>
+
+    <label asp-for="Room"></label>
+    <input asp-for="Room" maxlength="60" required />
+    <span asp-validation-for="Room"></span>
+
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="3" maxlength="240" required></textarea>
+    <span asp-validation-for="Description"></span>
+
+    <label asp-for="Level"></label>
+    <input asp-for="Level" list="level-options" maxlength="60" required />
+    <span asp-validation-for="Level"></span>
+
+    <label asp-for="DurationMinutes"></label>
+    <input asp-for="DurationMinutes" type="number" min="1" max="240" required />
+    <span asp-validation-for="DurationMinutes"></span>
+
+    <label asp-for="SeatsLeft"></label>
+    <input asp-for="SeatsLeft" type="number" min="0" required />
+    <span asp-validation-for="SeatsLeft"></span>
+</fieldset>
+
+<datalist id="category-options"><option>Design</option><option>Data</option><option>Web</option></datalist>
+<datalist id="level-options"><option>Beginner</option><option>Intermediate</option></datalist>
+
+<div>
+    <button type="submit">Save changes</button>
+    <a asp-action="Details" asp-route-id="@id">Cancel</a>
+</div>
+</form>
